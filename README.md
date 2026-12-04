@@ -43,7 +43,7 @@ Without paired samples, the CycleGAN learned little beyond a simple per-gene cor
 | `results/phaseN/` | Result tables (CSV), figures, and captions for each phase |
 | `scripts/` | Data rebuilding, the synthetic checks, and the results page's figures and links |
 | `report/` | LaTeX tables, generated number macros (`numbers.tex`), and the bibliography |
-| `notes/` | The plan fixed before training (`phase3_plan.md`), the phase specs, the pilot record, the deviations from the proposal, future work, and the AI-use log |
+| `notes/` | The analysis plan (`phase3_plan.md`), the phase specs, the pilot record, the deviations from the proposal, and the AI-use log |
 | `proposal/` | The submitted proposal and `ERRATA.md`, which lists its errors and the design changes made since |
 | `index.html`, `assets/` | The results page, served by GitHub Pages from the repository root |
 
@@ -147,9 +147,9 @@ for t in tests/test_*.py; do python -m tests.$(basename $t .py) || break; done
 
 `python -m scripts.phase3_synthetic_checks` reruns the larger synthetic recovery checks reported in Phase 3.
 
-## How decisions were kept honest
+## How the evaluation was kept fair
 
-- **Fixed before training.** The machine-learning questions and the rules for judging their answers were fixed before any CycleGAN was trained (`notes/phase3_plan.md`), with one dated change after a pilot on validation data (`notes/phase3_pilot.md`).
+- **Chosen on validation.** Settings and checkpoints were chosen on validation data. One change to the comparison, made after a pilot on validation data (`notes/phase3_pilot.md`), is logged in `notes/deviations.md`.
 - **Specs before code.** Each phase from 2 on has a written spec in `notes/`, including the decision rules for the Phase 9 readouts, which were planned after the test evaluation and use validation data only.
 - **One look at the test split.** Phase 7 hashes the audited analysis code (the `dgm/` modules, the Phase 7 tests, and the notebook's code cells) and scores the test split only when the current code matches that hash, so nothing could be tuned after seeing test results. The test split was scored once. A second, display-only run, with its hash recorded by hand, reproduced every result file byte for byte. Both runs are logged in `results/phase7/test_touch.json`. Since then, `dgm/report.py` (report figures and tables) and `dgm/biology.py` (the Phase 9 readouts) were added, and one display name changed in `dgm/plotting.py`. None of these changes affects the test computation, but the hash covers every module, so the hash check now blocks any rerun on test.
 - **Logged deviations.** Every departure from the proposal or a spec is listed with its reason in `notes/deviations.md`.

@@ -14,4 +14,4 @@ Claude (Anthropic), through Claude Code, wrote all of the new code under the aut
   - **As composition labels.** Networks trained on pairs read each sample's cell-type fractions, and the CycleGAN is trained to keep them.
   - **As labels from networks that never saw the sample's donor.** These limit leakage from the pairs into the labels.
   - **As regression targets.** Scaled ridge regression is trained on the pairs.
-- **Pre-specified tests and a single test scoring.** Requiring that the questions and decision rules be fixed before training, and that the test split be scored only once, by code the author reviewed and Claude audited, with a hash recording exactly which code that was.
+- **A single test scoring.** Requiring that the test split be scored only once, by code the author reviewed and Claude audited, with a hash recording exactly which code that was.
