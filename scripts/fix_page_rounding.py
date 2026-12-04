@@ -22,7 +22,9 @@ FIVE = re.compile(r"\d\.\d\d5$")
 SB, BS = "single-cell → bulk", "bulk → single-cell"
 
 
-FOOT = [("independent of the composition networks; accuracy is centered R²", "independent of the composition networks. Accuracy is centered R²"),
+FOOT = [("Robustness: on a second split of the training donors,", "Robustness: retrained on a different random split of the training donors into single-cell and bulk halves,"),
+        ("with no check on a second split of the training donors", "with no check on a different random split of the training donors"),
+        ("independent of the composition networks; accuracy is centered R²", "independent of the composition networks. Accuracy is centered R²"),
         ("margins were +0.257 (single-cell → bulk) and −0.476 (bulk → single-cell) (point estimates).",
          "margins were +0.26 when predicting bulk and −0.48 when predicting single-cell profiles, as point estimates."),
         ("would not have been supported (realism not distinguishable; accuracy worse) in both directions.",
@@ -88,7 +90,7 @@ def main():
     for c in changes: print(f"{c[0]}: {c[1]} -> {c[2]}")
     print(f"{len(changes)} values rounded from full precision. Left as is (no full-precision source): {left}")
     if a.apply:
-        out = json.dumps(D, ensure_ascii=False, indent=1).replace("What pairs buy:", "What pairs add:")   # page wording
+        out = json.dumps(D, ensure_ascii=False, indent=1).replace("What pairs buy:", "What pairs add:").replace("paired ridge regression", "scaled ridge regression")   # page wording
         JS.write_text("window.DATA = " + out + ";\n")
 
 

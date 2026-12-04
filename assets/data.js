@@ -141,56 +141,56 @@ window.DATA = {
   },
   {
    "direction": "single-cell → bulk",
-   "comparison": "What pairs add: paired ridge regression − unpaired CycleGAN, centered R²",
+   "comparison": "What pairs add: scaled ridge regression − unpaired CycleGAN, centered R²",
    "estimate": "+0.38",
    "ci": "0.302 to 0.478",
    "reading": "no claim"
   },
   {
    "direction": "single-cell → bulk",
-   "comparison": "What pairs add: paired ridge regression − unpaired CycleGAN, composition R²",
+   "comparison": "What pairs add: scaled ridge regression − unpaired CycleGAN, composition R²",
    "estimate": "+0.216",
    "ci": "0.128 to 0.420",
    "reading": "no claim"
   },
   {
    "direction": "single-cell → bulk",
-   "comparison": "What pairs add: paired ridge regression − CycleGAN + composition labels, centered R²",
+   "comparison": "What pairs add: scaled ridge regression − CycleGAN + composition labels, centered R²",
    "estimate": "+0.39",
    "ci": "0.293 to 0.488",
    "reading": "no claim"
   },
   {
    "direction": "single-cell → bulk",
-   "comparison": "What pairs add: paired ridge regression − CycleGAN + composition labels, composition R²",
+   "comparison": "What pairs add: scaled ridge regression − CycleGAN + composition labels, composition R²",
    "estimate": "+0.043",
    "ci": "0.001 to 0.115",
    "reading": "no claim"
   },
   {
    "direction": "bulk → single-cell",
-   "comparison": "What pairs add: paired ridge regression − unpaired CycleGAN, centered R²",
+   "comparison": "What pairs add: scaled ridge regression − unpaired CycleGAN, centered R²",
    "estimate": "+0.51",
    "ci": "0.406 to 0.682",
    "reading": "no claim"
   },
   {
    "direction": "bulk → single-cell",
-   "comparison": "What pairs add: paired ridge regression − unpaired CycleGAN, composition R²",
+   "comparison": "What pairs add: scaled ridge regression − unpaired CycleGAN, composition R²",
    "estimate": "+0.184",
    "ci": "0.063 to 0.438",
    "reading": "no claim"
   },
   {
    "direction": "bulk → single-cell",
-   "comparison": "What pairs add: paired ridge regression − CycleGAN + composition labels, centered R²",
+   "comparison": "What pairs add: scaled ridge regression − CycleGAN + composition labels, centered R²",
    "estimate": "+0.463",
    "ci": "0.383 to 0.600",
    "reading": "no claim"
   },
   {
    "direction": "bulk → single-cell",
-   "comparison": "What pairs add: paired ridge regression − CycleGAN + composition labels, composition R²",
+   "comparison": "What pairs add: scaled ridge regression − CycleGAN + composition labels, composition R²",
    "estimate": "+0.04",
    "ci": "−0.046 to 0.207",
    "reading": "no claim"
@@ -329,7 +329,7 @@ window.DATA = {
   },
   {
    "direction": "",
-   "model": "paired ridge regression",
+   "model": "scaled ridge regression",
    "r2": "0.132",
    "realism": "0.438",
    "margin": "+0.118*",
@@ -472,7 +472,7 @@ window.DATA = {
   },
   {
    "direction": "",
-   "model": "paired ridge regression",
+   "model": "scaled ridge regression",
    "r2": "0.168",
    "realism": "0.289",
    "margin": "+0.063*",
@@ -526,5 +526,5 @@ window.DATA = {
    "nn": "1.009"
   }
  ],
- "foot": "Test split (119 pairs, 14 donors). Estimates with paired donor-bootstrap 95% CIs (1,000 resamples of the test donors), not corrected for multiple comparisons. Composition R² is read by a marker-gene readout independent of the composition networks. Accuracy is centered R² against the true partner. Margin: realism minus the unpaired frontier's realism at the same accuracy. Robustness: on a second split of the training donors, the unpaired CycleGAN's margins were +0.26 when predicting bulk and −0.48 when predicting single-cell profiles, as point estimates. The original hypothesis (beat the most accurate simple method on accuracy and the most realistic one on realism, separately) would not have been supported when predicting either assay, with no clear difference in realism and worse accuracy. On validation, 12 settings × 3 seeds were compared for the unpaired CycleGAN and 9 × 3 for CycleGAN + composition labels. \"No claim\" marks a descriptive comparison that was not one of the planned questions. (a) The generator partly fits the network it trained against: on validation, less than half of its composition gain under that network was confirmed by the marker-gene readout (a point estimate; its interval includes one half). (b) Exploratory: designed after 56 settings and 160 runs on validation, with no check on a second split of the training donors, and it also partly fits the network it trained against, when predicting either assay. (c) The composition networks were trained on pairs that include the training donors' own."
+ "foot": "Test split (119 pairs, 14 donors). Estimates with paired donor-bootstrap 95% CIs (1,000 resamples of the test donors), not corrected for multiple comparisons. Composition R² is read by a marker-gene readout independent of the composition networks. Accuracy is centered R² against the true partner. Margin: realism minus the unpaired frontier's realism at the same accuracy. Robustness: retrained on a different random split of the training donors into single-cell and bulk halves, the unpaired CycleGAN's margins were +0.26 when predicting bulk and −0.48 when predicting single-cell profiles, as point estimates. The original hypothesis (beat the most accurate simple method on accuracy and the most realistic one on realism, separately) would not have been supported when predicting either assay, with no clear difference in realism and worse accuracy. On validation, 12 settings × 3 seeds were compared for the unpaired CycleGAN and 9 × 3 for CycleGAN + composition labels. \"No claim\" marks a descriptive comparison that was not one of the planned questions. (a) The generator partly fits the network it trained against: on validation, less than half of its composition gain under that network was confirmed by the marker-gene readout (a point estimate; its interval includes one half). (b) Exploratory: designed after 56 settings and 160 runs on validation, with no check on a different random split of the training donors, and it also partly fits the network it trained against, when predicting either assay. (c) The composition networks were trained on pairs that include the training donors' own."
 };

@@ -1,6 +1,6 @@
 # What can a generative model recover about a person's immune cells without paired samples?
 
-*Predicting between PBMC single-cell (pseudobulk) and whole-blood transcriptomes.*
+*Predicting between PBMC single-cell (pseudobulk) and whole-blood (bulk) transcriptomes.*
 
 **Arushi Sahai**<br>
 arushis@cs.unc.edu<br>
@@ -18,7 +18,7 @@ The Allen Institute for Immunology's Sound Life cohort followed 96 healthy adult
 
 ## Results
 
-Without paired samples, the CycleGAN learned little beyond a simple per-gene correction between the assays. Its predictions mostly reflected each person's usual immune profile, and only some of what changed from one blood draw to the next. The CycleGAN was also no more realistic than blends of simple alignments at equal accuracy. Training on paired samples did better: with 8 paired donors, plain ridge regression (without the spread step) roughly matched the average profile, and with all 68 it scored above the average profile (centered R² 0.16 when predicting bulk and 0.24 when predicting single-cell profiles, point estimates), which no unpaired method did. Accuracy stayed low for every method. For a bulk-only cohort, adding single-cell data from the same blood draws for some donors helped more than any unpaired model tested.
+Without paired samples, the CycleGAN learned little beyond a simple per-gene correction between the assays. Its predictions mostly reflected each person's usual immune profile, and only some of what changed from one blood draw to the next. The CycleGAN was also no more realistic than blends of simple alignments at equal accuracy. Training on paired samples did better: with 8 paired donors, unscaled ridge regression roughly matched the average profile, and with all 68 it scored above the average profile (centered R² 0.16 when predicting bulk and 0.24 when predicting single-cell profiles, point estimates), which no unpaired method did. Accuracy stayed low for every method.
 
 **Stack:** Python, PyTorch, scanpy and AnnData, scikit-learn, and baselines from ComBat, CORAL, Harmony, and entropic optimal transport.
 
@@ -42,7 +42,7 @@ Without paired samples, the CycleGAN learned little beyond a simple per-gene cor
 | `tests/` | Known-answer tests, one module per component |
 | `results/phaseN/` | Result tables (CSV), figures, and captions for each phase |
 | `scripts/` | Data rebuilding, the synthetic checks, and the results page's figures and links |
-| `report/` | LaTeX tables, generated number macros (`numbers.tex`), the bibliography, and the figure register |
+| `report/` | LaTeX tables, generated number macros (`numbers.tex`), and the bibliography |
 | `notes/` | The plan fixed before training (`phase3_plan.md`), the phase specs, the pilot record, the deviations from the proposal, future work, and the AI-use log |
 | `proposal/` | The submitted proposal and `ERRATA.md`, which lists its errors and the design changes made since |
 | `index.html`, `assets/` | The results page, served by GitHub Pages from the repository root |
@@ -68,12 +68,12 @@ The notebooks are the working record and use short names.
 - **M1**: the unpaired CycleGAN
 - **M2**: CycleGAN + composition labels
 - **B-cf**: CycleGAN + cross-fitted labels
-- **ridge + spread**: paired ridge regression
+- **ridge + spread**: scaled ridge regression (its predictions scaled to vary as much as real profiles)
 - **OT-s**: optimal-transport retrieval
 - **no-information reference**: the random real profile
 - **H1, H2, and H3**: the three machine-learning questions. H1 asks whether the unpaired CycleGAN is beyond the frontier, H2 whether composition labels help, and H3 what pairs add.
 - **probe**: a readout, such as the marker-gene readout
-- **halving 0 and 1**: the two divisions of the training donors into unpaired halves
+- **halving 0 and 1**: the two random splits of the training donors into single-cell and bulk halves (halving 0 is the main split)
 - **suspect** (in `h2_suspect_test.csv`): a composition gain under the network the CycleGAN trained against that the independent marker-gene readout does not confirm
 
 ### The `dgm` package

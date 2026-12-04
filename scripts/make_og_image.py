@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 W, H, PAD = 1200, 630, 48
 TITLE = ["What can a generative model recover about a", "person's immune cells without paired samples?"]
-SUB = "Predicting between PBMC single-cell (pseudobulk) and whole-blood transcriptomes · Arushi Sahai"
+SUB = "Predicting between PBMC single-cell (pseudobulk) and whole-blood (bulk) transcriptomes · Arushi Sahai"
 
 
 def font(size, bold=False):

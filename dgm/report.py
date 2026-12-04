@@ -1,4 +1,4 @@
-"""Phase 8: numbers for the report, formatted exactly as the notebooks print them (spec: notes/phase8_spec.md).
+"""Phase 8: numbers for the report, formatted exactly as the notebooks print them.
 
   num          a value at a fixed number of decimals, with an explicit sign if asked, as f"{x:.3f}"
                does (so -0.0895 -> -0.090, matching every notebook table); LaTeX minus in math mode

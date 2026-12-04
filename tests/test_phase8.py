@@ -1,4 +1,4 @@
-"""Known-answer checks for the report formatting (notes/phase8_spec.md): python -m tests.test_phase8"""
+"""Known-answer checks for the report formatting: python -m tests.test_phase8"""
 from dgm import report as rp
 
 

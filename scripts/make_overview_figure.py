@@ -72,7 +72,7 @@ def panel_ladder(ax):
          "pairs used: other donors' pairs", VIOLET, PALE["violet"]),
         ("CycleGAN + composition labels", "the same, plus a composition loss (panel c)",
          "pairs used: all training pairs, including each sample's own", VIOLET, PALE["violet"]),
-        ("Paired ridge regression", "linear regression on matched profiles",
+        ("Scaled ridge regression", "linear regression on matched profiles",
          "pairs used: all 582 training pairs", GREEN, PALE["green"]),
     ]
     h, gap, top = 0.165, 0.03, 0.96
