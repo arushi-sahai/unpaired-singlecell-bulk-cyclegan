@@ -7,8 +7,8 @@ One color per meaning, across every figure on the page:
     assays and directions   single-cell blue #2a78d6, bulk orange #eb6834; a direction takes the color of the assay
                             being predicted (single-cell → bulk orange, bulk → single-cell blue)
     models                  per-gene correction and simple alignments gray, unpaired CycleGAN black,
-                            composition labels violet #4a3aa7, scaled ridge regression green #1baf7a
-                            (unscaled ridge regression dark green #008300)
+                            composition labels violet #4a3aa7, paired ridge regression green #1baf7a
+                            (without rescaling, dark green #008300)
     references              random real profile and optimal-transport retrieval gray (no learned pairing; light gray in the partner-line plots),
                             another draw of the same donor pink #e87ba4
     chance level            light gray band; the frontier is a black dashed line
@@ -26,7 +26,7 @@ RECOLOR = {   # figure file stem -> {old color: new color}
     "8.S3_validation_plane": {"#eda100": INK_2},
     "8.5_partner_lines": {"#eb6834": "#b5b3ad", "#c9c8c3": LIGHT},  # random real profile was bulk orange; lighten the real cloud
     "8.S2_partner_lines_bulk_to_single_cell": {"#eb6834": "#b5b3ad", "#c9c8c3": LIGHT},
-    "8.3_what_pairs_buy_test": {"#2a78d6": "#008300"},          # unscaled ridge regression was single-cell blue
+    "8.3_what_pairs_buy_test": {"#2a78d6": "#008300"},          # ridge regression without rescaling was single-cell blue
 }
 WIDEN = {"8.S1_test_intervals": 1.3}                            # room for the comparison labels and the x-labels
 PANEL = re.compile(r"^\([a-z]\)$")

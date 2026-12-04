@@ -3,8 +3,8 @@
     python scripts/make_public_figures.py
 
 The class notebooks (Phases 8 and 9) keep the machine-learning term "translation". This script runs their code in
-memory with two changes only: figure text is relabeled (see RELABEL: "predicted" for "translated", the page's baseline and deviation terms, and
-"scaled" and "unscaled" ridge regression) and every output goes to a temporary folder.
+memory with two changes only: figure text is relabeled (see RELABEL: "predicted" for "translated", and the page's baseline, deviation and
+per-gene correction terms) and every output goes to a temporary folder.
 It checks that the rerun reproduces the committed result tables, then copies the public figures into assets/.
 Run it after Phase 8 or Phase 9 is re-executed. The notebooks, results/ and report/ are not modified.
 """
@@ -28,10 +28,7 @@ RELABEL = [("Translations", "Predicted profiles"), ("translations", "predicted p
            ("null band (no-information reference)", "chance level (random real profiles)"),
            ("starting alignment", "per-gene correction"), ("generator start", "per-gene correction"),
            ("(its start)", "(its per-gene correction)"), ("(start)", "(per-gene correction)"),
-           ("paired ridge, not spread out", "unscaled ridge regression"),        # ridge without the spread step
-           ("paired ridge −", "scaled ridge regression −"),
-           ("paired ridge\nregression", "scaled ridge\nregression"),
-           ("Paired ridge regression", "Scaled ridge regression"), ("paired ridge regression", "scaled ridge regression"),
+           ("random target sample", "random real profile"), ("random target\nsample", "random real\nprofile"),
            ("margin beyond the frontier (realism units)", "margin (realism units)")]
 PUBLIC = {                                   # assets/<name> <- the rerun's output, relative to its temporary root
     "phase8": {name: f"web/assets/{name}" for name in

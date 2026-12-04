@@ -90,7 +90,7 @@ def main():
     for c in changes: print(f"{c[0]}: {c[1]} -> {c[2]}")
     print(f"{len(changes)} values rounded from full precision. Left as is (no full-precision source): {left}")
     if a.apply:
-        out = json.dumps(D, ensure_ascii=False, indent=1).replace("What pairs buy:", "What pairs add:").replace("paired ridge regression", "scaled ridge regression")   # page wording
+        out = json.dumps(D, ensure_ascii=False, indent=1).replace("What pairs buy:", "What pairs add:")   # page wording
         JS.write_text("window.DATA = " + out + ";\n")
 
 

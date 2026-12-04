@@ -14,17 +14,17 @@ Whole-blood bulk RNA-seq is cheap and is the only transcriptome in many large cl
 
 ## The cohort
 
-The Allen Institute for Immunology's Sound Life cohort followed 96 healthy adults over about two years, and every blood draw was profiled by both PBMC single-cell RNA-seq and whole-blood bulk RNA-seq, giving 836 matched pairs. Some draws were taken just before and seven days after a flu vaccination, so the cohort also records a known immune response, the rise in antibody-secreting plasmablasts about a week after the shot.
+The Allen Institute for Immunology's Sound Life cohort followed 96 healthy adults over about two years, and every blood draw was profiled by both PBMC single-cell RNA-seq and whole-blood bulk RNA-seq, giving 836 paired samples. Some draws were taken just before and seven days after a flu vaccination, so the cohort also records a known immune response, the rise in antibody-secreting plasmablasts about a week after the shot.
 
 ## Results
 
-Without paired samples, the CycleGAN learned little beyond a simple per-gene correction between the assays. Its predictions mostly reflected each person's usual immune profile, and only some of what changed from one blood draw to the next. The CycleGAN was also no more realistic than blends of simple alignments at equal accuracy. Training on paired samples did better: with 8 paired donors, unscaled ridge regression roughly matched the average profile, and with all 68 it scored above the average profile (centered R² 0.16 when predicting bulk and 0.24 when predicting single-cell profiles, point estimates), which no unpaired method did. Accuracy stayed low for every method.
+Without paired samples, the CycleGAN learned little beyond a simple per-gene correction between the assays. Its predictions mostly reflected each person's usual immune profile, and only some of what changed from one blood draw to the next. The CycleGAN was also no more realistic than blends of simple alignments at equal accuracy. Training on paired samples did better: with 8 paired donors, paired ridge regression without rescaling roughly matched the average profile, and with all 68 it scored above the average profile (centered R² 0.16 when predicting bulk and 0.24 when predicting single-cell profiles, point estimates), which no unpaired method did. Accuracy stayed low for every method.
 
 **Stack:** Python, PyTorch, scanpy and AnnData, scikit-learn, and baselines from ComBat, CORAL, Harmony, and entropic optimal transport.
 
 ## Workflow
 
-- **Data (Phase 0).** Raw Sound Life counts become 836 matched pairs of PBMC single-cell pseudobulk and whole-blood bulk profiles from 96 donors, on a 5,000-gene panel chosen on training donors only.
+- **Data (Phase 0).** Raw Sound Life counts become 836 pairs of PBMC single-cell pseudobulk and whole-blood bulk profiles from 96 donors, on a 5,000-gene panel chosen on training donors only.
 - **The comparison (Phase 1).** Every model is scored for accuracy against its sample's true partner and for realism. Blends of simple alignments, such as mean shift and ComBat, set an accuracy–realism frontier that a model has to beat.
 - **The models (Phases 2–3).** CycleGANs are trained on two halves of the training donors that never share a person, one half giving only single-cell profiles and the other only bulk profiles. Optional composition labels come from networks trained on pairs. Settings and checkpoints are locked on validation data.
 - **Analysis on validation (Phases 4–6).** Ablations, exploratory changes, and analyses of what the CycleGAN changes.
@@ -68,7 +68,8 @@ The notebooks are the working record and use short names.
 - **M1**: the unpaired CycleGAN
 - **M2**: CycleGAN + composition labels
 - **B-cf**: CycleGAN + cross-fitted labels
-- **ridge + spread**: scaled ridge regression (its predictions scaled to vary as much as real profiles)
+- **ridge + spread**: paired ridge regression (its predictions rescaled to vary as much as real profiles)
+- **ridge**: paired ridge regression without rescaling
 - **OT-s**: optimal-transport retrieval
 - **no-information reference**: the random real profile
 - **H1, H2, and H3**: the three machine-learning questions. H1 asks whether the unpaired CycleGAN is beyond the frontier, H2 whether composition labels help, and H3 what pairs add.
