@@ -116,7 +116,7 @@ The inputs are from the AIFI Sound Life study (Gong et al., 2025), downloaded fr
 - **Single-cell:** the 8 portal files (age group × sex × CMV status), reduced to "slim" files of a uniform random 3,000 cells per sample.
 - **Bulk:** the whole-blood counts file `sound-life_whole-blood_no-stim.h5ad`.
 
-The data are not in this repository. To rebuild the slims, download the 8 single-cell portal files and run
+The data is not in this repository. To rebuild the slims, download the 8 single-cell portal files and run
 
 ```bash
 python scripts/make_slims.py <directory with the portal files>
@@ -179,7 +179,7 @@ The full statement, with the author's main contributions, is in [`notes/ai_use.m
 
 ## License
 
-The code is released under the MIT License (`LICENSE`). The Sound Life data are not included, and the portal states no license for them. Anyone using them should cite Gong et al. (2025) and Gustafson et al., "Longitudinal Dynamics of Health and Age" (doi:10.57785/bn17-3h16), as the portal asks.
+The code is released under the MIT License (`LICENSE`). The Sound Life data is not included, and the portal states no license for it. Anyone using it should cite Gong et al. (2025) and Gustafson et al., "Longitudinal Dynamics of Health and Age" (doi:10.57785/bn17-3h16), as the portal asks.
 
 ## References
 
