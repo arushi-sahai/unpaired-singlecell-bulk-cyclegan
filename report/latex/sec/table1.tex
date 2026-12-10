@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{llrl}
+\toprule
+Direction & Comparison & Estimate & 95\% CI \\
+\midrule
+single-cell $\to$ bulk & Unpaired CycleGAN's margin & +0.105 & $-$0.259 to 0.290 \\
+bulk $\to$ single-cell & Unpaired CycleGAN's margin & $-$0.372 & $-$0.705 to $-$0.006 \\
+single-cell $\to$ bulk & Random target sample's margin & +0.059 & -- \\
+bulk $\to$ single-cell & Random target sample's margin & +0.201 & -- \\
+\midrule
+single-cell $\to$ bulk & Unpaired CycleGAN $-$ mean shift (its starting alignment), within-donor top-1 & $-$0.090 & $-$0.162 to $-$0.019 \\
+bulk $\to$ single-cell & Unpaired CycleGAN $-$ ComBat (its starting alignment), within-donor top-1 & $-$0.003 & $-$0.061 to 0.049 \\
+\midrule
+single-cell $\to$ bulk & CycleGAN + composition labels $-$ unpaired CycleGAN, composition $R^2$ & +0.174 & 0.108 to 0.331 \\
+bulk $\to$ single-cell & CycleGAN + composition labels $-$ unpaired CycleGAN, composition $R^2$ & +0.140 & 0.079 to 0.267 \\
+single-cell $\to$ bulk & CycleGAN + cross-fitted labels $-$ unpaired CycleGAN, composition $R^2$ & +0.169 & 0.122 to 0.286 \\
+bulk $\to$ single-cell & CycleGAN + cross-fitted labels $-$ unpaired CycleGAN, composition $R^2$ & +0.115 & 0.064 to 0.240 \\
+\midrule
+single-cell $\to$ bulk & Paired ridge regression $-$ unpaired CycleGAN, centered $R^2$ & +0.375 & 0.302 to 0.478 \\
+bulk $\to$ single-cell & Paired ridge regression $-$ unpaired CycleGAN, centered $R^2$ & +0.515 & 0.406 to 0.682 \\
+single-cell $\to$ bulk & Paired ridge regression $-$ CycleGAN + composition labels, centered $R^2$ & +0.395 & 0.293 to 0.488 \\
+bulk $\to$ single-cell & Paired ridge regression $-$ CycleGAN + composition labels, centered $R^2$ & +0.463 & 0.383 to 0.600 \\
+single-cell $\to$ bulk & Paired ridge regression $-$ CycleGAN + composition labels, composition $R^2$ & +0.043 & 0.001 to 0.115 \\
+bulk $\to$ single-cell & Paired ridge regression $-$ CycleGAN + composition labels, composition $R^2$ & +0.045 & $-$0.046 to 0.207 \\
+\bottomrule
+\end{tabular}}
+\caption{Test results (119 pairs, 14 donors) with paired donor-bootstrap 95\% CIs. Margin: realism above the frontier at the same accuracy. Within-donor top-1: the share of outputs closest to their true partner among the same donor's blood draws.}
+\label{tab:main}
+\end{table*}

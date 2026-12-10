@@ -6,7 +6,7 @@
 arushis@cs.unc.edu<br>
 Final project (solo) for COMP 690-204, Deep Generative Models, UNC Chapel Hill, Fall 2026
 
-**[Read the results page](https://arushi-sahai.github.io/unpaired-singlecell-bulk-cyclegan/)** for the question, the findings, and what they mean. This README covers how the work was done: the workflow, the code, and how to rerun the analysis.
+**[Read the results page](https://arushi-sahai.github.io/unpaired-singlecell-bulk-cyclegan/)** for the question, the findings, and what they mean. The course report (8 pages, CVPR format) is [`report/final_report.pdf`](report/final_report.pdf). This README covers how the work was done: the workflow, the code, and how to rerun the analysis.
 
 ## Why it matters
 
@@ -42,7 +42,7 @@ Without paired samples, the CycleGAN learned little beyond a simple per-gene cor
 | `tests/` | Known-answer tests, one module per component |
 | `results/phaseN/` | Result tables (CSV), figures, and captions for each phase |
 | `scripts/` | Data rebuilding, the synthetic checks, and the results page's figures and links |
-| `report/` | LaTeX tables, generated number macros (`numbers.tex`), and the bibliography |
+| `report/` | The course report (`final_report.pdf`) and its LaTeX source (`latex/`), plus LaTeX tables, generated number macros (`numbers.tex`), and the bibliography |
 | `notes/` | The analysis plan (`phase3_plan.md`), the phase specs, the pilot record, the deviations from the proposal, and the AI-use log |
 | `proposal/` | The submitted proposal and `ERRATA.md`, which lists its errors and the design changes made since |
 | `index.html`, `assets/` | The results page, served by GitHub Pages from the repository root |

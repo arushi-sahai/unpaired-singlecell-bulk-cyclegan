@@ -1,0 +1,39 @@
+% DGM final report draft, CVPR 2026 template (page-count check)
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\input{preamble}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\raggedbottom   % no stretched vertical space when a column ends early
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+\title{Cycle-Consistent Domain Translation Between Single-Cell and Bulk Transcriptomics Without Paired Samples}
+\author{Arushi Sahai\\University of North Carolina at Chapel Hill\\{\tt\small arushis@cs.unc.edu}}
+% tighter title block than cvpr.sty (less space above the title, between title and author, and below the author)
+\makeatletter
+\def\@maketitle{%
+   \newpage\null\vskip .1in
+   \begin{center}
+      {\Large \bf \@title \par}\vspace*{10pt}
+      {\large\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}
+      \vspace*{4pt}
+   \end{center}}
+\makeatother
+\begin{document}
+\maketitle
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/fig_setup}   % figure* floats to the top of the next page, next to Approach
+\input{sec/2_related}
+\input{sec/3_approach}
+\input{sec/4_experiments}
+\input{sec/5_limitations}
+\input{sec/6_llm}
+\input{sec/7_team}
+\input{sec/8_conclusion} \clearpage
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{main}}
+\end{document}

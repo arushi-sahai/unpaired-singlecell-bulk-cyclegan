@@ -1,0 +1,95 @@
+\section{Approach}
+\label{sec:approach}
+\subsection{Setup}
+\label{sec:setup}
+
+Each sample is a pair of profiles from one blood draw, a single-cell pseudobulk profile $x$ and a whole-blood bulk profile $y$, both $\log(1 + \text{counts per } 10{,}000)$ vectors over 5{,}000 genes. I chose the genes on training donors only, keeping genes detected in at least half of the training samples in both domains and ranking them by variability within each domain. I divided the 96 donors into 68 training, 14 validation, and 14 test donors, so all of a donor's samples stay in one split (Figure~\ref{fig:setup}a). To train without pairs, I divided the training donors again into two halves that share no donor, one giving only single-cell profiles (33 donors, 288 samples) and the other giving only bulk profiles (35 donors, 294 samples), so no unpaired model ever sees both profiles of a sample. I chose settings and checkpoints on the 135 validation pairs and scored the 119 test pairs once. The models below follow Figure~\ref{fig:setup}b, from least to most paired data.
+
+\subsection{Models}
+\label{sec:models}
+
+\paragraph{Simple alignments.} The models with no paired data are the simple alignments from Section~\ref{sec:related}, mean shift, ComBat, and CORAL, plus the training mean, which predicts the average target-domain profile of its training half for every input, close to the average $\bar{y}$ over all training targets used below. I estimated the parameters of each method, such as the means, scales, and covariances of the two domains, from the training halves only, with single-cell statistics from the single-cell half and bulk statistics from the bulk half.
+
+\paragraph{Unpaired CycleGAN.} The unpaired CycleGAN learns two generators, $G_{SB}$ from single-cell to bulk and $G_{BS}$ from bulk to single-cell, each of the form
+\begin{equation}
+G(u) = \mathrm{ReLU}\big(a \odot u + f(u)\big),
+\label{eq:gen}
+\end{equation}
+where $u$ is an input profile from either domain, $\odot$ is elementwise multiplication, $a$ is a learned per-gene scale, and $f$ is a multilayer perceptron with two hidden layers of 512 units, LayerNorm, and LeakyReLU activations. I initialized $a$ and the bias of the last layer of $f$ to a per-gene alignment $A$ and set the weights of that layer to zero, so each generator starts exactly at $A$, mean shift for $G_{SB}$ and ComBat for $G_{BS}$, and training learns a correction on top of it. The discriminators $D_B$ and $D_S$ are multilayer perceptrons with spectral normalization. Gaussian noise added to their inputs has a standard deviation that falls linearly from 0.1 to zero by step 10{,}000. Following the least-squares GAN objective~\cite{mao2017lsgan}, each discriminator minimizes
+\begin{equation}
+\mathcal{L}_{D_B} = \mathbb{E}_y\big[(D_B(y)-1)^2\big] + \mathbb{E}_x\big[D_B(G_{SB}(x))^2\big],
+\label{eq:disc}
+\end{equation}
+with the same form for $D_S$, where $\mathbb{E}_x$ and $\mathbb{E}_y$ average over the single-cell and bulk training halves, and the generators minimize
+\begin{equation}
+\mathcal{L}_G = \mathcal{L}_{adv} + \lambda_{cyc}\,\mathcal{L}_{cyc} + \lambda_{id}\,\mathcal{L}_{id},
+\label{eq:genloss}
+\end{equation}
+where
+\begin{equation*}
+\begin{aligned}
+\mathcal{L}_{adv} &= \mathbb{E}_x\big[(D_B(G_{SB}(x))-1)^2\big]\\
+&\quad + \mathbb{E}_y\big[(D_S(G_{BS}(y))-1)^2\big],\\
+\mathcal{L}_{cyc} &= \mathbb{E}_x\tfrac{1}{g}\|G_{BS}(G_{SB}(x))-x\|_1\\
+&\quad + \mathbb{E}_y\tfrac{1}{g}\|G_{SB}(G_{BS}(y))-y\|_1,\\
+\mathcal{L}_{id} &= \mathbb{E}_y\tfrac{1}{g}\|G_{SB}(y)-y\|_1 + \mathbb{E}_x\tfrac{1}{g}\|G_{BS}(x)-x\|_1,
+\end{aligned}
+\end{equation*}
+with $g = 5{,}000$ genes. The final models used $\lambda_{cyc} = 20$ and $\lambda_{id} = 10$.
+
+\paragraph{Training.} I trained with the Adam optimizer~\cite{kingma2015adam}, using a learning rate of $2\times10^{-4}$, $\beta_1 = 0.5$, $\beta_2 = 0.999$, a batch size of 64, and 20{,}000 steps on CPU. For each model, I chose the checkpoint with the highest frontier margin on validation (Eq.~\ref{eq:frontier}), scoring every 500 steps and averaging the margin over both directions and neighboring checkpoints. CycleGAN + cross-fitted labels and the composition-label models in Figure~\ref{fig:pairs} instead use weights averaged over training, with no checkpoint selection.
+
+\paragraph{Composition labels.} The next two models in Figure~\ref{fig:setup}b add a loss on composition, each sample's proportions of six cell classes. Following the task losses of CyCADA~\cite{hoffman2018cycada}, composition networks $C_B$ and $C_S$, linear softmax models trained on the 582 training pairs, predict a sample's composition from its bulk or single-cell profile. CycleGAN + composition labels adds
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{comp} = {}&\mathbb{E}_x\|C_B(G_{SB}(x)) - c(x)\|_1\\
+&+ \mathbb{E}_y\|C_S(G_{BS}(y)) - C_B(y)\|_1,
+\end{aligned}
+\label{eq:comp}
+\end{equation}
+where $c(x)$ is the composition measured from the cells of a single-cell sample, to Eq.~\ref{eq:genloss} with weight 10, switched on after 4{,}000 steps and ramped to full weight by step 8{,}000. Because the composition networks saw every training pair, each label carries information from the paired profile of that sample. In CycleGAN + cross-fitted labels, $C_B$ is replaced by networks that each leave out one fold of training donors, so no label comes from a network that saw its donor.
+
+\paragraph{Paired ridge regression.} The model with the most paired data is a ridge regression trained on all 582 training pairs, mapping each source-domain profile to its true partner in the target domain with the penalty chosen by donor-grouped cross-validation (all of a donor's samples in the same fold). The predictions of ridge regression shrink toward $\bar{y}$, the average target-domain profile over all training targets, which makes them easy to tell apart from real profiles. Paired ridge regression therefore rescales them away from the average,
+\begin{equation}
+\hat{y} = \max\big(0,\ \bar{y} + s\,(\mathrm{ridge}(x) - \bar{y})\big),
+\label{eq:ridge}
+\end{equation}
+with $s \in \{1.0, 1.1, \dots, 2.5\}$ chosen to maximize the mean of accuracy, realism, and composition $R^2$ (negative values set to zero) under donor-grouped cross-validation on the training donors. Paired ridge regression without rescaling ($s = 1$) is reported where noted. To measure how much paired data each model needs (Figure~\ref{fig:pairs}), I also trained the composition networks and paired ridge regression on the pairs of only some of the training donors, from 4 donors up to all 68, with three random draws of donors at 4, 8, and 16.
+
+\paragraph{Comparisons that return real profiles.} Three further comparisons return real target-domain profiles instead of generating new ones. A random target sample is a profile drawn at random from the target-domain training half. Optimal-transport retrieval returns a target-domain training profile chosen through an entropic optimal-transport plan from the aligned input (Section~\ref{sec:related}). Another draw of the same donor is the target-domain profile from one of the donor's other blood draws.
+
+\subsection{Evaluation}
+\label{sec:eval}
+
+I scored every output for accuracy against the source sample's true partner in the target domain and for realism against real target-domain profiles (Figure~\ref{fig:setup}c).
+
+\paragraph{Accuracy.} For sample $i$, with output $\hat{y}_i$ and true partner in the target domain $y_i$, I measured accuracy with the centered $R^2$,
+\begin{equation}
+R^2_i = 1 - \|\hat{y}_i - y_i\|^2 / \|y_i - \bar{y}\|^2,
+\label{eq:r2}
+\end{equation}
+reported as the median over samples, so a score of 0 means an output is no closer to its true partner in the target domain than $\bar{y}$ is, and a negative score means it is farther.
+
+\paragraph{Realism.} I trained a logistic regression to tell outputs from real held-out target-domain profiles, using the top 10 principal components of the training targets and their squares as features. I scored the classifier with donor-grouped five-fold cross-validation and converted its AUROC into realism,
+\begin{equation}
+\mathrm{realism} = 1 - 2\,|\mathrm{AUROC} - 0.5|,
+\label{eq:realism}
+\end{equation}
+so realism is 1 when the classifier cannot tell outputs from real target-domain profiles.
+
+\paragraph{Frontier and margin.} To build the frontier, I combined the outputs $\hat{y}_j$ and $\hat{y}_k$ of every pair of simple alignments $j$ and $k$ into convex blends,
+\begin{equation}
+\hat{y}_w = w\,\hat{y}_j + (1-w)\,\hat{y}_k, \quad w \in \{0, 0.1, \dots, 1\},
+\label{eq:blend}
+\end{equation}
+and recomputed accuracy and realism for each blend, since realism does not change linearly with $w$. For any accuracy level $r$, the frontier $F(r)$ is the highest realism of any blend $p$ whose accuracy is at least $r$, and the margin $m(M)$ of a model $M$ is the realism of $M$ above the frontier at the accuracy of $M$,
+\begin{equation}
+\begin{aligned}
+F(r) &= \max\{\mathrm{realism}(p) : R^2(p) \ge r\},\\
+m(M) &= \mathrm{realism}(M) - F\big(R^2(M)\big),
+\end{aligned}
+\label{eq:frontier}
+\end{equation}
+with neighboring blend weights joined by straight lines. If no blend is as accurate as $M$, the margin is instead the accuracy of $M$ minus that of the most accurate blend.
+
+\paragraph{Other measures.} Within-donor top-1 is the share of samples whose output is closer, by cosine similarity after subtracting $\bar{y}$, to the source sample's true partner in the target domain than to the target-domain profiles of the donor's other blood draws, among donors with at least two draws in the split. The sample-specific change measures whether the change that training makes to an output, $G(x) - A(x)$, points toward the true partner in the target domain $y$. It is the median cosine similarity between $G(x) - A(x)$ and the needed correction $y - A(x)$, minus the same median with another donor's real target-domain profile in place of $y$. Composition $R^2$ measures how well outputs keep each sample's composition, read by a ridge regression on 28 marker genes that is independent of the composition networks. Confidence intervals are 95\% percentile intervals over 1{,}000 bootstrap resamples of the donors in each split, with the frontier rebuilt on each resample.
